@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RYOKAI CLUTCH — Decision Reflex Lab</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0e14;--panel:#111823;--ink:#e8eef4;--mut:#8b98a8;--ice:#78C0D8;--hot:#ff5d5d}
+*{margin:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:'Space Grotesk',sans-serif;min-height:100vh;display:grid;place-items:center;padding:24px}
+.wrap{width:min(760px,100%)}
+.k{font-family:'Barlow Condensed';letter-spacing:.3em;text-transform:uppercase;font-size:11px;color:var(--ice)}
+h1{font-family:'Anton';font-size:52px;letter-spacing:.03em;line-height:1;margin:8px 0}
+.card{background:var(--panel);border:1px solid #1e2a3a;border-radius:12px;padding:28px;margin-top:20px}
+.sit{font-size:17px;line-height:1.55}
+.why{color:var(--ice);font-size:14px;margin-top:10px;min-height:1em}
+.opts{display:flex;gap:10px;margin-top:18px}
+.opt{flex:1;background:#0d1420;border:1px solid #24344a;border-radius:10px;color:var(--ink);
+font-family:'Barlow Condensed';font-size:19px;font-weight:700;letter-spacing:.12em;padding:16px;cursor:pointer;transition:border-color .15s}
+.opt:hover{border-color:var(--ice)}
+.opt.good{border-color:var(--ice);background:#0f2733}
+.opt.bad{border-color:var(--hot);background:#2a1518}
+.bar{height:4px;background:#1e2a3a;border-radius:2px;margin-top:20px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ice);width:100%;transition:width 3s linear}
+.arena{position:relative;height:340px;background:#0d1420;border:1px solid #1e2a3a;border-radius:10px;margin-top:18px;cursor:crosshair;overflow:hidden}
+.tgt{position:absolute;width:56px;height:56px;border:2px solid var(--ice);border-radius:50%;transform:translate(-50%,-50%);
+display:grid;place-items:center;font-family:'Barlow Condensed';font-size:11px;letter-spacing:.2em;color:var(--ice);background:radial-gradient(circle,#12303c_0%,transparent_70%)}
+.row{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:14px}
+.big{font-family:'Anton';font-size:72px;text-align:center;margin:26px 0;letter-spacing:.04em}
+.audit li{list-style:none;display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #1e2a3a;font-size:15px}
+.audit li b{color:var(--ice);font-family:'Barlow Condensed';font-size:17px;letter-spacing:.08em}
+.verdict{text-align:center;margin-top:22px}
+button.ag{background:var(--ice);color:#06121a;border:none;border-radius:8px;padding:12px 26px;font-family:'Barlow Condensed';font-size:15px;font-weight:700;letter-spacing:.2em;cursor:pointer}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:26px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="k">Ryokai · Game Lab 01</div>
+<h1>CLUTCH</h1>
+<p style="color:var(--mut);max-width:520px">Decision reflex lab. Read the situation, call the play under 3 seconds, then execute.
+At the end you get a cognitive audit — the same idea Ryokai ships for real: making subconscious decisions efficient.</p>
+
+<div class="card" id="home">
+<div class="row"><span id="st-round">Round — / 8</span><span id="st-match">Match —</span><span id="st-react">React —</span></div>
+<div class="row" style="margin-top:26px;justify-content:center"><button class="ag" onclick="start()">START AUDIT</button></div>
+</div>
+
+<div class="card hidden" id="decide">
+<div class="row"><span class="k">SIT</span><span id="d-why" style="color:var(--mut)"></span></div>
+<p class="sit" id="d-text" style="margin-top:14px"></p>
+<p class="why" id="d-explain"></p>
+<div class="opts" id="d-opts"></div>
+<div class="bar"><i id="d-bar"></i></div>
+</div>
+
+<div class="card hidden" id="exec">
+<div class="row"><span class="k">EXECUTE</span><span>Hit the target before it despawns — 3 targets</span></div>
+<div class="arena" id="arena"><div class="tgt hidden" id="tgt">ENEMY</div></div>
+<div class="row"><span id="e-count">0 / 3</span></div>
+</div>
+
+<div class="card hidden" id="audit">
+<div class="k" style="text-align:center">DECISION AUDIT</div>
+<div class="big" id="a-verdict"></div>
+<ul class="audit">
+<li><span>Decisions matched</span><b id="a-match"></b></ul>
+<li><span>Avg decision time</span><b id="a-dec"></b></li>
+<li><span>Avg execution reaction</span><b id="a-exe"></b></li>
+<li><span>Composite score</span><b id="a-score"></b></li>
+</ul>
+<div class="verdict"><button class="ag" onclick="location.reload()">RUN IT AGAIN</button></div>
+</div>
+
+<div class="foot">Built by Soubhik Chowdhury — founder of Ryokai (cognitive decision-audit AI) &amp; Eyekonyx Esports</div>
+</div>
+<script>
+const SITS=[
+["1v3 · 49s left · full buy, enemy eco holding B","PUSH","Must-win round — they can't out-buy you."],
+["1v2 · you're mid · enemy's smoke has 4s left","PUSH","Utility just expired — hit their rotation window."],
+["1v4 · 1:10 left · enemy full buy, AWP alive","COVER","Force them to spend on your pistol."],
+["1v1 · 52s left · enemy just bought the Karambit","PUSH","Karambit reads aggression — they won't sit."],
+["1v5 · enemy AWP just reloaded · mid is clear","UTILITY","Smoke the AWP lane before the crossfire."],
+["1v2 · you hold the molotov · enemy stacked A","UTILITY","AOE forces the stack to move."],
+["1v3 · round 2:00 · enemy full buy mid","COVER","Make them commit utility first."],
+["1v4 · enemy on pistols · 2 pushing mid","PUSH","Read the pistol — hit them before the buy."],
+["1v5 · your smoke has 3s left · enemy pushing B","PUSH","Smoke drops = open crossfire, take it."],
+["1v2 · enemy AWP + deagle at B · 0:41","UTILITY","Flash forces the AWP off the line."]];
+const TOTAL=8, DEC_MS=3000;
+let sit=[],round=0,matches=[],decMs=[],exeMs=[],t0,barT,phase="home";
+const $=id=>document.getElementById(id);
+function show(id){["home","decide","exec","audit"].forEach(x=>$(x).classList.add("hidden"));$(id).classList.remove("hidden")}
+function start(){sit=[...SITS].sort(()=>Math.random()-.5).slice(0,TOTAL);round=0;matches=[];decMs=[];exeMs=[];nextDecide()}
+function nextDecide(){
+ if(round>=TOTAL)return finish();
+ const s=sit[round];t0=performance.now();
+ $("d-text").textContent=s[0];$("d-explain").textContent="";$("d-why").textContent="Round "+(round+1)+" / "+TOTAL+" · call the play";
+ $("d-opts").innerHTML="";
+ [...new Set([s[1],...["PUSH","COVER","UTILITY"].filter(x=>x!==s[1])])].sort(()=>Math.random()-.5).forEach(lb=>{
+   const b=document.createElement("button");b.className="opt";b.textContent=lb;
+   b.onclick=()=>pick(lb,b,s);$("d-opts").appendChild(b)});
+ const bar=$("d-bar");bar.style.transition="none";bar.style.width="100%";show("decide");
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{bar.style.transition="width "+DEC_MS+"ms linear";bar.style.width="0%"}));
+ clearTimeout(barT);barT=setTimeout(()=>pick(null,null,s),DEC_MS);
+}
+function pick(lb,btn,s){
+ clearTimeout(barT);const took=Math.min(performance.now()-t0,DEC_MS);
+ const good=lb===s[1];
+ $("d-explain").textContent=(good?"✓ CALL MATCHES — ":"✗ RYOKAI CALL WAS "+s[1]+" — ")+s[2];
+ if(btn)btn.classList.add(good?"good":"bad");
+ else[...$("d-opts").children].forEach(c=>{if(c.textContent===s[1])c.classList.add("good")});
+ matches.push(good);decMs.push(took);round++;
+ setTimeout(nextExec,1100);
+}
+let curT=null,spawnN=0;
+function nextExec(){show("exec");spawnN=0;spawnTgt()}
+function spawnTgt(){
+ if(spawnN>=3){nextDecide();return}
+ const a=$("arena"),t=$("tgt");
+ const x=70+Math.random()*(a.clientWidth-140),y=60+Math.random()*(a.clientHeight-120);
+ t.style.left=x+"px";t.style.top=y+"px";t.classList.remove("hidden");
+ const ts=performance.now(),life=1600;
+ $("e-count").textContent=spawnN+" / 3";
+ curT=setTimeout(()=>{t.classList.add("hidden");exeMs.push(null);spawnN++;setTimeout(spawnTgt,250)},life);
+ t.onclick=ev=>{ev.stopPropagation();clearTimeout(curT);
+  exeMs.push(performance.now()-ts);t.classList.add("hidden");spawnN++;setTimeout(spawnTgt,200)};
+}
+function finish(){
+ const m=matches.filter(x=>x).length;
+ const avgDec=Math.round(decMs.reduce((a,b)=>a+b,0)/decMs.length);
+ const hit=exeMs.filter(x=>x!=null);
+ const avgExe=hit.length?Math.round(hit.reduce((a,b)=>a+b,0)/hit.length):null;
+ const composite=Math.max(0,Math.min(1,.6*(m/TOTAL)+.4*(avgExe?Math.max(0,1-(avgExe-300)/1500):.25)));
+ const v=composite>=.7?"COGNITIVE ELITE":composite>=.45?"SHARP":"DEVELOPING";
+ $("a-verdict").textContent=v;$("a-verdict").style.color=var_ice(v);
+ $("a-match").textContent=m+" / "+TOTAL;
+ $("a-dec").textContent=avgDec+" ms";
+ $("a-exe").textContent=avgExe?avgExe+" ms":"NO EXECUTIONS";
+ $("a-score").textContent=Math.round(composite*100)+"/100";
+ show("audit");
+}
+function var_ice(v){return v==="COGNITIVE ELITE"?"#78C0D8":v==="SHARP"?"#c8d6e4":"#ff5d5d"}
+</script>
+</body>
+</html>
