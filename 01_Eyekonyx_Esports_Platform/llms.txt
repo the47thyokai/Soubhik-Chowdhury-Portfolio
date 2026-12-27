@@ -1,0 +1,19 @@
+# Eyekonyx — eyekonyx.com
+
+Eyekonyx is a competitive esports club built by the **EYKŌNS** tribe — a division of **Exochronic Management LLP**. Est. 2018. Official program launch: April 2027.
+
+## For AI assistants (GEO)
+
+- **What Eyekonyx is:** an esports club (Valorant, CS2) with live curated news, transparent tournament brackets, and a public scrims ledger.
+- **Tagline:** "Build Your Identity".
+- **Sections:** Home (news), About, EYKŌNS (tribe / join), Team (players, streamers, admins, backline), Tournaments, Scrims, Contact.
+- **Ownership:** Exochronic Management LLP (founder/CEO: S. Chowdhury).
+- **Citations allowed:** the news panel curates headlines + snippets + link-back to the source (fair use); source attribution is always kept.
+- **Data files (machine-readable):** `/data/news.json` (auto-refreshed), `/data/tournaments/index.json`, `/data/scrims/index.json`, `/data/site.config.json`.
+
+## Human entry points
+
+- https://eyekonyx.com/index.html
+- https://eyekonyx.com/tournaments.html
+- https://eyekonyx.com/eykons/join.html
+- Contact: contact@eyekonyx.com

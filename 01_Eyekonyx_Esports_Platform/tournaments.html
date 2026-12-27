@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+
+<title>Tournaments — EYKONYX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/seo.js" defer></script>
+</head>
+<body data-base="./" data-page="tournaments">
+
+<header class="page-hero" data-ghost="BRACKET">
+  <div class="wrap">
+    <div class="crumb">Home / <b>Tournaments</b></div>
+    <h1>Public Brackets,<br><span class="ice">Open Ledgers</span></h1>
+    <p class="lede">Every format we host — single elimination, double elimination, round robin — runs in the open. Sample structures below; live tournaments publish here the moment the backend connects.</p>
+  </div>
+</header>
+
+<!-- upcoming strip (data-driven: data/tournaments/index.json, admin-controlled) -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Now Hosting</div>
+      <h2>EYK OPEN · Season 0</h2>
+      <p>Live brackets and standings below are published by admin from the tournament ledger — front-end renders them read-only for visitors.</p>
+    </div>
+    <div data-tournaments-view>
+      <div class="bracket-tabs"><button class="on">Loading…</button></div>
+      <div class="t-meta"><span class="pill">Loading bracket data…</span></div>
+      <div class="fmt-explain"></div>
+      <div class="standings-view"></div>
+    </div>
+  </div>
+</section>
+
+<!-- formats explainer -->
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Formats We Run</div><h2>Every Bracket, In The Open</h2></div>
+    <div class="pillar-grid">
+      <div class="pillar reveal"><div class="num">SINGLE</div><h3>Single Elimination</h3><p>One loss, one exit. Pure stakes — the format for finals days and showcase events.</p></div>
+      <div class="pillar reveal"><div class="num">DOUBLE</div><h3>Double Elimination</h3><p>Win side and do-or-die side. No upsets get thrown away; the best team usually takes it.</p></div>
+      <div class="pillar reveal"><div class="num">ROBIN</div><h3>Round Robin</h3><p>Everyone plays everyone. Points table decides — the fairest ledger for scrims and leagues.</p></div>
+    </div>
+    <div class="join-strip reveal" style="margin-top:44px">
+      <div>
+        <h3>This Page Is Front-End Only</h3>
+        <p>Live brackets, scores and leaderboards publish the moment the admin backend connects. Structure is locked; data plugs in.</p>
+      </div>
+      <a class="btn btn-primary" href="admin.html">Admin Login &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

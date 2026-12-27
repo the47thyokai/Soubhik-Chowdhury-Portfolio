@@ -1,0 +1,62 @@
+{
+  "updated": "2026-12-27T09:25:00Z",
+  "season": "EYKŌNS Trial Season — 2026",
+  "tournaments": [
+    {
+      "id": "eyk-internal-feb",
+      "name": "EYKŌNS Internal — Feb 2026",
+      "game": "Valorant",
+      "format": "single",
+      "status": "live",
+      "start": "2026-02-18T18:00:00Z",
+      "bracket": {
+        "qf": [
+          { "seed": 1, "top": "Team Nucleus", "bottom": "Team Vantage" },
+          { "seed": 2, "top": "Team Helix", "bottom": "Team Drift" }
+        ],
+        "sf": [
+          { "seed": 1, "top": "", "bottom": "" },
+          { "seed": 2, "top": "", "bottom": "" }
+        ],
+        "f": [ { "top": "", "bottom": "" } ]
+      }
+    },
+    {
+      "id": "eyk-doubles",
+      "name": "EYKŌNS Doubles Invitational",
+      "game": "CS2",
+      "format": "double",
+      "status": "upcoming",
+      "start": "2026-03-05T18:00:00Z",
+      "bracket": {
+        "upper": [
+          { "seed": 1, "top": "Nucleus", "bottom": "Drift" },
+          { "seed": 2, "top": "Helix", "bottom": "Vantage" }
+        ],
+        "lower": [],
+        "champ": { "top": "", "bottom": "" }
+      }
+    },
+    {
+      "id": "eyk-rr",
+      "name": "EYKŌNS Round Robin League",
+      "game": "Valorant",
+      "format": "roundrobin",
+      "status": "live",
+      "standings": [
+        { "team": "Nucleus", "played": 5, "won": 5, "lost": 0, "diff": 34, "points": 15 },
+        { "team": "Helix", "played": 5, "won": 4, "lost": 1, "diff": 21, "points": 12 },
+        { "team": "Drift", "played": 5, "won": 3, "lost": 2, "diff": 8, "points": 9 },
+        { "team": "Vantage", "played": 5, "won": 2, "lost": 3, "diff": -6, "points": 6 },
+        { "team": "Aegis", "played": 5, "won": 1, "lost": 4, "diff": -19, "points": 3 },
+        { "team": "Nova", "played": 5, "won": 0, "lost": 5, "diff": -38, "points": 0 }
+      ]
+    }
+  ],
+  "formats_explainer": {
+    "single": "Every team eliminated on one loss. Winner takes all.",
+    "double": "Upper bracket keeps winning teams; losers drop to lower bracket for one last chance. Upper winner faces lower winner in the grand final.",
+    "roundrobin": "All teams play each other; standings by wins, then match diff."
+  },
+  "admin_note": "Admin edits this file from the admin dashboard (export button). Front-end renders it read-only for visitors."
+}

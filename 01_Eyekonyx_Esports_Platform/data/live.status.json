@@ -1,0 +1,8 @@
+{
+  "updated": "2026-12-27T09:20:00Z",
+  "live_streams": [],
+  "live_streams_note": "Auto-populated by the refresh job: official Twitch API status for club + approved streamers only. Copyright-safe.",
+  "socials": [
+    { "platform": "twitch", "handle": "eyekonyx", "url": "https://twitch.tv/eyekonyx", "live": false, "placeholder": true }
+  ]
+}

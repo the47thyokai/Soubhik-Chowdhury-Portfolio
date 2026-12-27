@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+
+<title>Admin — EYKONYX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/seo.js" defer></script>
+<style>
+.ad-card { background:#101E33; border:1px solid #1E3350; border-radius:10px; padding:20px 22px; margin-bottom:18px }
+.ad-card-h { display:flex; align-items:center; gap:10px; margin-bottom:14px }
+.ad-row { display:grid; grid-template-columns:1fr auto 30px; gap:10px; align-items:center; padding:7px 0; border-bottom:1px dashed #1E3350 }
+.ad-row input { background:#0A1628; border:1px solid #2A4568; color:#F5F5F5; border-radius:6px; padding:8px 10px; font-family:"Space Grotesk",sans-serif; font-size:14px; width:100% }
+.ad-score { font-family:"Barlow Condensed"; font-size:14px; letter-spacing:.06em; color:#8FA8C8; text-transform:uppercase; white-space:nowrap }
+.ad-row button { background:transparent; border:1px solid #2A4568; color:#FF6B7A; border-radius:6px; height:34px; cursor:pointer; font-size:13px }
+.ad-row button:hover { border-color:#FF6B7A; background:rgba(255,107,122,.12) }
+.ad-note { color:#8FA8C8; font-size:13px }
+.ad-hint { font-size:14px; color:#8FA8C8; line-height:1.7; max-width:640px }
+.ad-hint b { color:#F5F5F5 }
+</style>
+</head>
+<body data-base="./" data-page="admin">
+
+<header class="page-hero" data-ghost="ADMIN">
+  <div class="wrap">
+    <div class="crumb">Home / <b>Admin</b></div>
+    <h1>Club<br><span class="ice">Control</span></h1>
+    <p class="lede">Rename or remove a team, export the updated JSON, commit it — the site deploys automatically.</p>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <div class="ad-hint reveal">
+      <b>How it works:</b> this panel loads the club's JSON ledgers (tournaments + scrims).
+      Edit names inline, hit ✕ to remove, then <b>Export</b> — the updated JSON downloads.
+      Replace the matching file in <code>data/</code> and commit to the repo; GitHub deploys it live.
+      No backend, no accounts, no lock-in — swap in a real admin API later and the site stays untouched.
+    </div>
+  </div>
+</section>
+
+<section class="block alt">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Tournaments</div><h2>Edit Brackets &amp; Standings</h2></div>
+    <div data-admin-tours class="reveal"><div class="ad-card"><p class="ad-note">Loading tournament ledger…</p></div></div>
+    <div data-admin-msg></div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Scrims</div><h2>Edit Schedule &amp; Rolling Table</h2></div>
+    <div data-admin-scrims class="reveal"><div class="ad-card"><p class="ad-note">Loading scrim ledger…</p></div></div>
+  </div>
+</section>
+
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/admin.js"></script>
+</body>
+</html>

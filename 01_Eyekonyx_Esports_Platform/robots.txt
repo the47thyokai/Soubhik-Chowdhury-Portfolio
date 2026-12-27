@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /_backups/
+Disallow: /data/
+
+Sitemap: https://eyekonyx.com/sitemap.xml

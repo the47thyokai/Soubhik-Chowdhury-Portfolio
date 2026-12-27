@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://eyekonyx.com/index.html</loc><priority>1.0</priority><changefreq>hourly</changefreq></url>
+  <url><loc>https://eyekonyx.com/about.html</loc><priority>0.8</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://eyekonyx.com/eykons/what.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://eyekonyx.com/eykons/join.html</loc><priority>0.7</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://eyekonyx.com/team/index.html</loc><priority>0.7</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://eyekonyx.com/team/players.html</loc><priority>0.6</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://eyekonyx.com/team/streamers.html</loc><priority>0.6</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://eyekonyx.com/team/admins.html</loc><priority>0.6</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://eyekonyx.com/team/backline.html</loc><priority>0.6</priority><changefreq>weekly</changefreq></url>
+  <url><loc>https://eyekonyx.com/tournaments.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://eyekonyx.com/scrims.html</loc><priority>0.9</priority><changefreq>daily</changefreq></url>
+  <url><loc>https://eyekonyx.com/contact.html</loc><priority>0.6</priority><changefreq>monthly</changefreq></url>
+  <url><loc>https://eyekonyx.com/admin.html</loc><priority>0.2</priority><changefreq>yearly</changefreq></url>
+</urlset>

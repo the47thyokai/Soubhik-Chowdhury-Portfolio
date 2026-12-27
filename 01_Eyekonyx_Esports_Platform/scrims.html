@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="180x180" href="assets/img/favicon-180.png">
+<link rel="apple-touch-icon" href="assets/img/favicon-180.png">
+
+<title>Scrims — EYKONYX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<script src="assets/js/seo.js" defer></script>
+</head>
+<body data-base="./" data-page="scrims">
+
+<header class="page-hero" data-ghost="SCRIM">
+  <div class="wrap">
+    <div class="crumb">Home / <b>Scrims</b></div>
+    <h1>The Daily<br><span class="ice">Scrim Block</span></h1>
+    <p class="lede">Same resources, same transparency — daily scrims published with match cards and a rolling points table. Sample week below; the live ledger starts when the backend connects.</p>
+  </div>
+</header>
+
+<!-- daily scrim board (data-driven: data/scrims/index.json, admin-controlled) -->
+<section class="block">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">This Week</div>
+      <h2>Daily Scrims</h2>
+      <p>Every session, every game, every score — published by admin, times in IST.</p>
+    </div>
+    <div data-scrims-view>
+      <div class="scrim-week"><div class="scrim-day"><div class="d-label">Loading…</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="block alt">
+  <div class="wrap">
+    <div class="join-strip reveal" style="margin-top:0">
+      <div>
+        <h3>Same Engine, Same Ledger</h3>
+        <p>Scrims and tournaments share one structure — move to a subdomain later and nothing here reworks.</p>
+      </div>
+      <a class="btn btn-primary" href="tournaments.html">See Tournament Formats &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<script src="assets/js/layout.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

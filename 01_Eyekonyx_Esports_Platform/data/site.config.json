@@ -1,0 +1,25 @@
+{
+  "club": {
+    "name": "Eyekonyx",
+    "tagline": "Build Your Identity",
+    "est": "2018",
+    "programLaunch": "April 2027",
+    "owner": "Exochronic Management LLP",
+    "url": "https://eyekonyx.com",
+    "description": "Eyekonyx is a competitive esports club built by the EYKŌNS tribe — a division of Exochronic Management LLP. Live esports news, transparent tournament brackets, and a public scrims ledger."
+  },
+  "socials": [
+    { "handle": "eyekonyx", "twitch": "https://twitch.tv/eyekonyx", "placeholder": true },
+    { "handle": "Eyekonyx", "youtube": "https://youtube.com/@eyekonyx", "placeholder": true },
+    { "handle": "eyekonyx", "x": "https://x.com/eyekonyx", "placeholder": true },
+    { "handle": "eyekonyx", "instagram": "https://instagram.com/eyekonyx", "placeholder": true }
+  ],
+  "approved_streamers": [],
+  "approved_streamers_note": "Admin-cleared streamer handles go here (Twitch). The refresh job checks their live status server-side via the official Twitch API and shows it in the 'Happening Now' strip. Only streamers who have cleared sharing of their status may be listed.",
+  "news_feeds": [
+    { "id": "vlr", "name": "VLR", "url": "https://www.vlr.gg/rss", "tag": "VALORANT", "color": "#ED1B2F" },
+    { "id": "dotcomx", "name": "DotcomX", "url": "https://www.dotcomx.com/feed/", "tag": "CS / APEX", "color": "#2E86DE" },
+    { "id": "liquipedia", "name": "Liquipedia", "url": "https://liquipedia.net/api/wapi/v1", "tag": "ALL GAMES", "color": "#1BCE79" }
+  ],
+  "news_max_age_hours": 48
+}
