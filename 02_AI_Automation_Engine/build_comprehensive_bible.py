@@ -139,12 +139,8 @@ def build_bible():
             ["Vision conceived", "2018", "Original cognitive-identity concept established; 10-year development arc"],
             ["Development & refinement", "2018–2026", "Closed-environment research, doctrine iteration, internal trials"],
             ["Trial phase begins", "February 2026", "Eyekonyx formally established (on trial); logo EST. 2026 reflects this"],
-            ["Provisional patent filed", "February 17, 2026", "IPO Mumbai; AI cognitive performance analysis system; 3 co-inventors"],
             ["Official program launch", "April 2027", "Global public launch of Eyekonyx program and community"]
         ])
-
-    add_h(doc, "2.2 Intellectual Property & Patent", level=2)
-    add_p(doc, "Provisional specification filed at the Indian Patent Office (IPO Mumbai) on 17 February 2026. The IP covers the AI cognitive performance reconstruction system — post-session analysis only, with no live interference. Co-inventors of record: Soubhik Chowdhury, Nikita Gogoi, and Shreyash Namdeo. The '78-category bias taxonomy' is proprietary and must always be phrased as 'proprietary 78-category bias taxonomy grounded in cognitive-behavioral bias research' — never presented as a published academic framework.")
 
     add_h(doc, "CHAPTER 3: FOUNDING TEAM & LEADERSHIP MANDATE", level=1)
     add_h(doc, "3.1 Executive Roles (Locked)", level=2)
@@ -153,9 +149,9 @@ def build_bible():
         [
             ["Soubhik Chowdhury", "CEO / Founder", "Vision, doctrine, final brand authority, operator decisions"],
             ["Nikita Gogoi", "CMO", "Brand operations, sponsorship execution, content pipeline, community"],
-            ["Shreyash Namdeo", "CTO", "Technical architecture, patent system, product engineering"]
+            ["Shreyash Namdeo", "CTO", "Technical architecture, product engineering"]
         ])
-    add_p(doc, "All three are co-inventors on the provisional patent and hold equal standing under Exochronic Management LLP governance. External communications must reference roles accurately and not imply ownership stakes.")
+    add_p(doc, "The three hold equal standing under Exochronic Management LLP governance. External communications must reference roles accurately and not imply ownership stakes.")
 
     # ============================ PART II ============================
     doc.add_page_break()
@@ -546,7 +542,7 @@ def build_bible():
             ["Sponsor deliverable at risk (missed SLA)", "Account team → CMO → CEO (Soubhik Chowdhury)", "24 hours"],
             ["Doctrine violation (sprint content, sponsor override)", "CMO → CEO → Exochronic board", "48 hours"],
             ["Community dispute (EYKON council)", "CMO + Discord mod team → CEO", "72 hours"],
-            ["IP/patent-related question", "CTO (Shreyash Namdeo) → Exochronic legal", "5 business days"]
+            ["IP-related question", "CTO (Shreyash Namdeo) → Exochronic legal", "5 business days"]
         ])
     add_h(doc, "21.3 Master Audit Log", level=2)
     add_p(doc, "All changes to locked items (palette, typography, tagline, tier definitions, sponsor deliverables, community tier rules) are logged in the Exochronic Master Audit Log with: date, author, change description, and approval reference. This log is accessible to the Exochronic board and, on request, to Tier 1 sponsors as part of their partnership transparency commitment.")
@@ -575,7 +571,7 @@ def build_bible():
             ["Sponsor-facing materials (decks, reports)", "CMO + Account Director", "Nikita Gogoi"],
             ["Community announcements (EYKON drops, council results)", "CMO + Discord Mod Team", "Nikita Gogoi + Mods"],
             ["Press / media releases", "CEO", "Soubhik Chowdhury"],
-            ["Patent/IP-related external communications", "CTO + Exochronic Legal", "Shreyash Namdeo"],
+            ["IP-related external communications", "CTO + Exochronic Legal", "Shreyash Namdeo"],
             ["Website deploy (any tier of sponsor placement)", "CMO + Brand Team", "Nikita Gogoi"],
             ["New sponsor contract", "CEO + CMO + Exochronic Legal", "Soubhik Chowdhury + Nikita Gogoi"]
         ])
@@ -597,7 +593,6 @@ def build_bible():
             ["CEO", "Soubhik Chowdhury"],
             ["CMO", "Nikita Gogoi"],
             ["CTO", "Shreyash Namdeo"],
-            ["Patent Filed", "17 February 2026, IPO Mumbai"],
             ["Primary Color", "Deep Navy #0A1628 (pure black BANNED)"],
             ["Accent 1", "Ice/Electric Blue #40C4FF"],
             ["Accent 2", "Midnight Purple #2E1B52"],
