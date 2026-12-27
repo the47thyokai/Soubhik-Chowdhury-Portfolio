@@ -1,5 +1,7 @@
 _backups/
 *_backups/
+__pycache__/
+*.pyc
 *.log
 Thumbs.db
 desktop.ini
