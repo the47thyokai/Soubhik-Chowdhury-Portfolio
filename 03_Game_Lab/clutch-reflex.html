@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RYOKAI CLUTCH — Decision Reflex Lab</title>
+<title>CLUTCH — Decision Reflex Lab</title>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@500;700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0e14;--panel:#111823;--ink:#e8eef4;--mut:#8b98a8;--ice:#78C0D8;--hot:#ff5d5d}
@@ -38,10 +38,10 @@ button.ag{background:var(--ice);color:#06121a;border:none;border-radius:8px;padd
 </head>
 <body>
 <div class="wrap">
-<div class="k">Ryokai · Game Lab 01</div>
+<div class="k">Game Lab · 01</div>
 <h1>CLUTCH</h1>
 <p style="color:var(--mut);max-width:520px">Decision reflex lab. Read the situation, call the play under 3 seconds, then execute.
-At the end you get a cognitive audit — the same idea Ryokai ships for real: making subconscious decisions efficient.</p>
+At the end you get a decision audit — the same discipline competitive gaming demands: make the right call, fast, without the luxury of a second look.</p>
 
 <div class="card" id="home">
 <div class="row"><span id="st-round">Round — / 8</span><span id="st-match">Match —</span><span id="st-react">React —</span></div>
@@ -74,7 +74,7 @@ At the end you get a cognitive audit — the same idea Ryokai ships for real: ma
 <div class="verdict"><button class="ag" onclick="location.reload()">RUN IT AGAIN</button></div>
 </div>
 
-<div class="foot">Built by Soubhik Chowdhury — founder of Ryokai (cognitive decision-audit AI) &amp; Eyekonyx Esports</div>
+<div class="foot">Built by Soubhik Chowdhury — founder of Eyekonyx Esports</div>
 </div>
 <script>
 const SITS=[
@@ -108,7 +108,7 @@ function nextDecide(){
 function pick(lb,btn,s){
  clearTimeout(barT);const took=Math.min(performance.now()-t0,DEC_MS);
  const good=lb===s[1];
- $("d-explain").textContent=(good?"✓ CALL MATCHES — ":"✗ RYOKAI CALL WAS "+s[1]+" — ")+s[2];
+ $("d-explain").textContent=(good?"✓ CALL MATCHES — ":"✗ BETTER CALL WAS "+s[1]+" — ")+s[2];
  if(btn)btn.classList.add(good?"good":"bad");
  else[...$("d-opts").children].forEach(c=>{if(c.textContent===s[1])c.classList.add("good")});
  matches.push(good);decMs.push(took);round++;
